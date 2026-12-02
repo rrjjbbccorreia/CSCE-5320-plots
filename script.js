@@ -127,155 +127,429 @@ function toggleTarget() {
   drawChart(currentTicker, currentTarget);
 }
 
-// ============ FETCH & DISPLAY STOCK TABLE ============
+// // ============ FETCH & DISPLAY STOCK TABLE ============
 
-async function fetchStockTable(ticker, retryCount = 0) {
-  const maxRetries = 3;
-  const tableContainer = document.getElementById("stock-table-container");
+// async function fetchStockTable(ticker, retryCount = 0) {
+//   const maxRetries = 3;
+//   const tableContainer = document.getElementById("stock-table-container");
 
-  if (retryCount === 0) {
-    tableContainer.innerHTML = "<p style='color:#aaa;text-align:center'>Loading market data...</p>";
-    await new Promise(resolve => setTimeout(resolve, 500));
-  } else {
-    tableContainer.innerHTML = `<p style='color:#aaa;text-align:center'>Loading market data... (attempt ${retryCount + 1} of ${maxRetries})</p>`;
-  }
+//   if (retryCount === 0) {
+//     tableContainer.innerHTML = "<p style='color:#aaa;text-align:center'>Loading market data...</p>";
+//     await new Promise(resolve => setTimeout(resolve, 500));
+//   } else {
+//     tableContainer.innerHTML = `<p style='color:#aaa;text-align:center'>Loading market data... (attempt ${retryCount + 1} of ${maxRetries})</p>`;
+//   }
 
-  try {
+//   try {
 
-    // ===== CHECK CACHE FIRST =====
-    if (retryCount === 0) {
-      const cached = sessionStorage.getItem(`table_cache_${ticker}`);
-      if (cached) {
-        const { html, savedAt } = JSON.parse(cached);
-        const cachedDate = new Date(savedAt).toDateString();
-        const todayDate  = new Date().toDateString();
-        // Expire if older than 15 min OR from a different day
-        if (Date.now() - savedAt < 15 * 60 * 1000 && cachedDate === todayDate) {
-          console.log(`${ticker} table — loaded from cache`);
-          tableContainer.innerHTML = html;
-          return;
-        } else {
-          sessionStorage.removeItem(`table_cache_${ticker}`);
-        }
-      }
+//     // ===== CHECK CACHE FIRST =====
+//     if (retryCount === 0) {
+//       const cached = sessionStorage.getItem(`table_cache_${ticker}`);
+//       if (cached) {
+//         const { html, savedAt } = JSON.parse(cached);
+//         const cachedDate = new Date(savedAt).toDateString();
+//         const todayDate  = new Date().toDateString();
+//         // Expire if older than 15 min OR from a different day
+//         if (Date.now() - savedAt < 15 * 60 * 1000 && cachedDate === todayDate) {
+//           console.log(`${ticker} table — loaded from cache`);
+//           tableContainer.innerHTML = html;
+//           return;
+//         } else {
+//           sessionStorage.removeItem(`table_cache_${ticker}`);
+//         }
+//       }
+//     }
+
+//     const yahooChartUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=1mo`;
+
+//     async function proxyFetch(url) {
+//       const proxies = [
+//         // Proxy 1 — allorigins
+//         async () => {
+//           const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+//             { signal: AbortSignal.timeout(15000) });
+//           if (!r.ok) throw new Error(`HTTP ${r.status}`);
+//           const j = await r.json();
+//           return JSON.parse(j.contents);
+//         },
+//         // Proxy 2 — corsproxy.io
+//         async () => {
+//           const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(url)}`,
+//             { signal: AbortSignal.timeout(15000) });
+//           if (!r.ok) throw new Error(`HTTP ${r.status}`);
+//           return r.json();
+//         },
+//       ];
+
+//       for (let p = 0; p < proxies.length; p++) {
+//         try {
+//           const data = await proxies[p]();
+//           console.log(`${ticker} stock table — Proxy ${p + 1} succeeded`);
+//           return data;
+//         } catch (e) {
+//           console.warn(`${ticker} stock table — Proxy ${p + 1} failed: ${e.message}`);
+//           if (p < proxies.length - 1) await new Promise(r => setTimeout(r, 1000));
+//         }
+//       }
+//       throw new Error("All proxies failed");
+//     }
+
+//     const chartData = await proxyFetch(yahooChartUrl);
+
+//     const timestamps = chartData.chart.result[0].timestamp;
+//     const closes     = chartData.chart.result[0].indicators.quote[0].close;
+//     const volumes    = chartData.chart.result[0].indicators.quote[0].volume;
+
+//     const last10 = timestamps.slice(-10).map((ts, i) => {
+//       const idx = timestamps.length - 10 + i;
+//       return {
+//         date:   new Date(ts * 1000).toLocaleDateString("en-US", {
+//                   year: "numeric", month: "short", day: "numeric"
+//                 }),
+//         close:  closes[idx]  ? closes[idx].toFixed(2)       : "N/A",
+//         volume: volumes[idx] ? volumes[idx].toLocaleString() : "N/A"
+//       };
+//     }).reverse();
+
+//     tableContainer.innerHTML = `
+//       <h3 class="stock-table-title">${ticker} — Last 10 Trading Days</h3>
+//       <table class="stock-table">
+//         <thead>
+//           <tr>
+//             <th>Date</th>
+//             <th>Closing Price</th>
+//             <th>Volume</th>
+//           </tr>
+//         </thead>
+//         <tbody>
+//           ${last10.map(row => `
+//             <tr>
+//               <td>${row.date}</td>
+//               <td>$${row.close}</td>
+//               <td>${row.volume}</td>
+//             </tr>
+//           `).join("")}
+//         </tbody>
+//       </table>
+//     `;
+
+//   } catch (err) {
+//     if (retryCount < maxRetries - 1) {
+//       console.warn(`Attempt ${retryCount + 1} failed for ${ticker}, retrying in 2s...`);
+//       setTimeout(() => fetchStockTable(ticker, retryCount + 1), 2000);
+//     } else {
+//       console.error(`All ${maxRetries} attempts failed for ${ticker}:`, err);
+//       tableContainer.innerHTML = `
+//         <div style="text-align:center; padding: 16px;">
+//           <p style="color:#ff6b6b; margin-bottom: 12px; font-size:14px;">
+//             Unable to load market data for ${ticker}
+//           </p>
+//           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+//             <button
+//               onclick="fetchStockTable('${ticker}')"
+//               style="padding: 9px 18px; cursor: pointer; background: #00b4d8;
+//                      color: white; border: none; border-radius: 6px; font-size: 14px;
+//                      font-weight:600;">
+//               🔄 Retry
+//             </button>
+//             <a href="https://finance.yahoo.com/quote/${ticker}"
+//                target="_blank"
+//                style="padding: 9px 18px; background: #6a0dad; color: white;
+//                       border-radius: 6px; font-size: 14px; font-weight:600;
+//                       text-decoration: none; display:inline-block;">
+//               📈 View ${ticker} on Yahoo Finance
+//             </a>
+//           </div>
+//         </div>
+//       `;
+
+//       // ===== SAVE TABLE TO CACHE =====
+//       try {
+//         sessionStorage.setItem(`table_cache_${ticker}`, JSON.stringify({
+//           html: tableContainer.innerHTML,
+//           savedAt: Date.now()
+//         }));
+//       } catch (e) {
+//         console.warn("Table cache save failed:", e.message);
+//       }
+
+//     }
+//   }
+// }
+
+
+
+// ============ SHARED YAHOO CHART FETCHER ============
+// One request per ticker serves the table, the chart backfill and the latest price.
+const yahooChartCache    = new Map();   // "TICKER|range" -> { data, savedAt }
+const yahooChartInFlight = new Map();   // "TICKER|range" -> Promise
+const YAHOO_CACHE_MS     = 15 * 60 * 1000;
+const PROXY_COOLDOWN_MS  = 60 * 1000;
+
+const proxyServices = {
+  allorigins: {
+    cooldownUntil: 0,
+    fetch: async (url, ms) => {
+      const r = await fetch(
+        `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+        { signal: AbortSignal.timeout(ms) }
+      );
+      if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e; }
+      return JSON.parse((await r.json()).contents);
     }
-
-    const yahooChartUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=1mo`;
-
-    async function proxyFetch(url) {
-      const proxies = [
-        // Proxy 1 — allorigins
-        async () => {
-          const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
-            { signal: AbortSignal.timeout(15000) });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const j = await r.json();
-          return JSON.parse(j.contents);
-        },
-        // Proxy 2 — corsproxy.io
-        async () => {
-          const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(url)}`,
-            { signal: AbortSignal.timeout(15000) });
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          return r.json();
-        },
-      ];
-
-      for (let p = 0; p < proxies.length; p++) {
-        try {
-          const data = await proxies[p]();
-          console.log(`${ticker} stock table — Proxy ${p + 1} succeeded`);
-          return data;
-        } catch (e) {
-          console.warn(`${ticker} stock table — Proxy ${p + 1} failed: ${e.message}`);
-          if (p < proxies.length - 1) await new Promise(r => setTimeout(r, 1000));
-        }
-      }
-      throw new Error("All proxies failed");
+  },
+  corsproxy: {
+    cooldownUntil: 0,
+    fetch: async (url, ms) => {
+      const r = await fetch(
+        `https://corsproxy.io/?${encodeURIComponent(url)}`,
+        { signal: AbortSignal.timeout(ms) }
+      );
+      if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e; }
+      return r.json();
     }
+  },
+};
 
-    const chartData = await proxyFetch(yahooChartUrl);
+async function fetchYahooChart(ticker, range = "6mo") {
+  const key = `${ticker}|${range}`;
 
-    const timestamps = chartData.chart.result[0].timestamp;
-    const closes     = chartData.chart.result[0].indicators.quote[0].close;
-    const volumes    = chartData.chart.result[0].indicators.quote[0].volume;
+  // 1 — fresh cache hit
+  const hit = yahooChartCache.get(key);
+  if (hit && Date.now() - hit.savedAt < YAHOO_CACHE_MS) return hit.data;
 
-    const last10 = timestamps.slice(-10).map((ts, i) => {
-      const idx = timestamps.length - 10 + i;
-      return {
-        date:   new Date(ts * 1000).toLocaleDateString("en-US", {
-                  year: "numeric", month: "short", day: "numeric"
-                }),
-        close:  closes[idx]  ? closes[idx].toFixed(2)       : "N/A",
-        volume: volumes[idx] ? volumes[idx].toLocaleString() : "N/A"
-      };
-    }).reverse();
+  // 2 — same request already running: share it instead of firing another
+  if (yahooChartInFlight.has(key)) return yahooChartInFlight.get(key);
 
-    tableContainer.innerHTML = `
-      <h3 class="stock-table-title">${ticker} — Last 10 Trading Days</h3>
-      <table class="stock-table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Closing Price</th>
-            <th>Volume</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${last10.map(row => `
-            <tr>
-              <td>${row.date}</td>
-              <td>$${row.close}</td>
-              <td>${row.volume}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    `;
+  const promise = (async () => {
+    const attempts = [
+      ["allorigins", "query1"], ["corsproxy", "query1"],
+      ["allorigins", "query2"], ["corsproxy", "query2"],
+    ];
+    let lastErr = null;
 
-  } catch (err) {
-    if (retryCount < maxRetries - 1) {
-      console.warn(`Attempt ${retryCount + 1} failed for ${ticker}, retrying in 2s...`);
-      setTimeout(() => fetchStockTable(ticker, retryCount + 1), 2000);
-    } else {
-      console.error(`All ${maxRetries} attempts failed for ${ticker}:`, err);
-      tableContainer.innerHTML = `
-        <div style="text-align:center; padding: 16px;">
-          <p style="color:#ff6b6b; margin-bottom: 12px; font-size:14px;">
-            Unable to load market data for ${ticker}
-          </p>
-          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button
-              onclick="fetchStockTable('${ticker}')"
-              style="padding: 9px 18px; cursor: pointer; background: #00b4d8;
-                     color: white; border: none; border-radius: 6px; font-size: 14px;
-                     font-weight:600;">
-              🔄 Retry
-            </button>
-            <a href="https://finance.yahoo.com/quote/${ticker}"
-               target="_blank"
-               style="padding: 9px 18px; background: #6a0dad; color: white;
-                      border-radius: 6px; font-size: 14px; font-weight:600;
-                      text-decoration: none; display:inline-block;">
-              📈 View ${ticker} on Yahoo Finance
-            </a>
-          </div>
-        </div>
-      `;
+    for (const [service, host] of attempts) {
+      // Skip a rate-limited service while any other one is available
+      const othersAvailable = attempts.some(([s]) => proxyServices[s].cooldownUntil <= Date.now());
+      if (proxyServices[service].cooldownUntil > Date.now() && othersAvailable) continue;
 
-      // ===== SAVE TABLE TO CACHE =====
+      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=${range}`;
       try {
-        sessionStorage.setItem(`table_cache_${ticker}`, JSON.stringify({
-          html: tableContainer.innerHTML,
-          savedAt: Date.now()
-        }));
+        const data = await proxyServices[service].fetch(url, 15000);
+        if (!data?.chart?.result?.[0]) throw new Error("Empty response");
+        yahooChartCache.set(key, { data, savedAt: Date.now() });
+        console.log(`${ticker} chart data — ${service}/${host} succeeded`);
+        return data;
       } catch (e) {
-        console.warn("Table cache save failed:", e.message);
+        lastErr = e;
+        console.warn(`${ticker} chart data — ${service}/${host} failed: ${e.message}`);
+        if (e.status === 429 || e.status === 403) {
+          proxyServices[service].cooldownUntil = Date.now() + PROXY_COOLDOWN_MS;
+        }
+        await new Promise(r => setTimeout(r, 500));
       }
+    }
+    throw lastErr || new Error("All proxies failed");
+  })().finally(() => yahooChartInFlight.delete(key));
 
+  yahooChartInFlight.set(key, promise);
+  return promise;
+}
+
+
+// Tracks the most recent request so a slow response for a previous security is ignored
+let latestStockTableRequestId = 0;
+
+// Short in-memory cache so quick switching doesn't re-request the same ticker
+const latestQuoteCache = new Map();          // ticker -> { quote, savedAt }
+const QUOTE_CACHE_MS   = 60 * 1000;          // 1 minute
+
+// ============ FETCH & DISPLAY LATEST PRICE ============
+
+async function fetchStockTable(ticker) {
+  const container = document.getElementById("stock-table-container");
+  if (!container) return;
+
+  const requestId = ++latestStockTableRequestId;
+  const isStale   = () => requestId !== latestStockTableRequestId;
+
+  const FINNHUB_KEY   = "d98hjmpr01qpjfjdu7hgd98hjmpr01qpjfjdu7i0";
+  const finnhubTicker = ticker.replace("-", ".");   // Finnhub uses BRK.B not BRK-B
+
+  // ── Cache hit ──
+  const hit = latestQuoteCache.get(ticker);
+  if (hit && Date.now() - hit.savedAt < QUOTE_CACHE_MS) {
+    container.innerHTML = renderLatestPrice(ticker, hit.quote);
+    return;
+  }
+
+  container.innerHTML = "<p style='color:#aaa;text-align:center'>Loading latest price...</p>";
+
+  // ── Quote: Finnhub first, Yahoo fallback. Returns null on failure ──
+  async function getQuote() {
+    try {
+      const r = await fetch(
+        `https://finnhub.io/api/v1/quote?symbol=${finnhubTicker}&token=${FINNHUB_KEY}`,
+        { signal: AbortSignal.timeout(8000) }
+      );
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const q = await r.json();
+      if (!q.c) throw new Error("No price returned");
+      return {
+        price: q.c, change: q.d, changePct: q.dp,
+        high: q.h, low: q.l, prevClose: q.pc,
+        asOf: q.t ? new Date(q.t * 1000) : new Date()
+      };
+    } catch (e) {
+      console.warn(`${ticker} quote — Finnhub failed: ${e.message}`);
+    }
+
+    if (typeof fetchYahooChart !== "function") return null;
+    try {
+      const data   = await fetchYahooChart(ticker, "6mo");
+      const result = data.chart.result[0];
+      const meta   = result.meta || {};
+      const closes = result.indicators.quote[0].close.filter(v => v !== null && !isNaN(v));
+      const price  = meta.regularMarketPrice || closes[closes.length - 1];
+      const prev   = meta.chartPreviousClose || closes[closes.length - 2];
+      if (!price) return null;
+      return {
+        price,
+        change:    prev ? price - prev : null,
+        changePct: prev ? ((price - prev) / prev) * 100 : null,
+        high:      meta.regularMarketDayHigh ?? null,
+        low:       meta.regularMarketDayLow  ?? null,
+        prevClose: prev ?? null,
+        asOf:      meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000) : new Date()
+      };
+    } catch (e) {
+      console.warn(`${ticker} quote — Yahoo fallback failed: ${e.message}`);
+      return null;
     }
   }
+
+  // ── 52-week range: Finnhub metric first, Yahoo meta fallback. Null on failure ──
+  async function get52Week() {
+    try {
+      const r = await fetch(
+        `https://finnhub.io/api/v1/stock/metric?symbol=${finnhubTicker}&metric=all&token=${FINNHUB_KEY}`,
+        { signal: AbortSignal.timeout(8000) }
+      );
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const m = (await r.json()).metric || {};
+      if (m["52WeekHigh"] && m["52WeekLow"]) {
+        return { wkHigh: m["52WeekHigh"], wkLow: m["52WeekLow"] };
+      }
+      throw new Error("No 52-week data");
+    } catch (e) {
+      console.warn(`${ticker} 52-week — Finnhub failed: ${e.message}`);
+    }
+
+    if (typeof fetchYahooChart !== "function") return null;
+    try {
+      const meta = (await fetchYahooChart(ticker, "6mo")).chart.result[0].meta || {};
+      if (meta.fiftyTwoWeekHigh && meta.fiftyTwoWeekLow) {
+        return { wkHigh: meta.fiftyTwoWeekHigh, wkLow: meta.fiftyTwoWeekLow };
+      }
+    } catch (e) {
+      console.warn(`${ticker} 52-week — Yahoo fallback failed: ${e.message}`);
+    }
+    return null;
+  }
+
+  // Run both at the same time
+  const [quote, range] = await Promise.all([getQuote(), get52Week()]);
+
+  // User switched securities while this was loading — drop it
+  if (isStale()) return;
+
+  if (!quote) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:16px;">
+        <p style="color:#ff6b6b; margin-bottom:12px; font-size:14px;">
+          Unable to load the latest price for ${ticker}
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button onclick="fetchStockTable('${ticker}')"
+                  style="padding:9px 18px; cursor:pointer; background:#00b4d8; color:white;
+                         border:none; border-radius:6px; font-size:14px; font-weight:600;">
+            🔄 Retry
+          </button>
+          <a href="https://finance.yahoo.com/quote/${ticker}" target="_blank"
+             style="padding:9px 18px; background:#6a0dad; color:white; border-radius:6px;
+                    font-size:14px; font-weight:600; text-decoration:none; display:inline-block;">
+            📈 View ${ticker} on Yahoo Finance
+          </a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Merge the 52-week range into the quote (may be null — rendered as N/A)
+  quote.wkHigh = range ? range.wkHigh : null;
+  quote.wkLow  = range ? range.wkLow  : null;
+
+  latestQuoteCache.set(ticker, { quote, savedAt: Date.now() });
+  container.innerHTML = renderLatestPrice(ticker, quote);
 }
+
+// ============ RENDER LATEST PRICE ============
+function renderLatestPrice(ticker, q) {
+  const fmt        = v => (v === null || v === undefined || isNaN(v)) ? "N/A" : `$${Number(v).toFixed(2)}`;
+  const hasChange  = q.change !== null && q.change !== undefined && !isNaN(q.change);
+  const isPositive = hasChange && q.change >= 0;
+  const color      = !hasChange ? "#aaa" : isPositive ? "#4ade80" : "#ff6b6b";
+  const arrow      = !hasChange ? "" : isPositive ? "▲" : "▼";
+  const changeText = hasChange
+    ? `${arrow} $${Math.abs(q.change).toFixed(2)} (${isPositive ? "+" : ""}${Number(q.changePct).toFixed(2)}%)`
+    : "";
+  const asOf = q.asOf.toLocaleString("en-US", {
+    month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+  });
+
+  // Where the current price sits within the 52-week range (0–100%)
+  const hasRange = q.wkHigh && q.wkLow && q.wkHigh > q.wkLow;
+  const pos      = hasRange
+    ? Math.max(0, Math.min(100, ((q.price - q.wkLow) / (q.wkHigh - q.wkLow)) * 100))
+    : null;
+
+  const rangeBlock = `
+    <div style="margin-top:14px; padding:0 12px;">
+      <div style="font-size:13px; color:#999; margin-bottom:6px;">52-week range</div>
+      <div style="display:flex; align-items:center; gap:10px; justify-content:center;">
+        <span style="font-size:13px; color:#ccc; white-space:nowrap;">${fmt(q.wkLow)}</span>
+        ${hasRange ? `
+        <div style="position:relative; flex:1; max-width:260px; height:6px;
+                    background:#2a2a35; border-radius:3px;">
+          <div style="position:absolute; left:${pos.toFixed(1)}%; top:-4px; width:4px; height:14px;
+                      background:#00b4d8; border-radius:2px; transform:translateX(-50%);"></div>
+        </div>` : ""}
+        <span style="font-size:13px; color:#ccc; white-space:nowrap;">${fmt(q.wkHigh)}</span>
+      </div>
+    </div>`;
+
+  return `
+    <h3 class="stock-table-title">${ticker} — Latest Price</h3>
+    <div style="text-align:center; padding:8px 0 4px;">
+      <div style="font-size:34px; font-weight:700; color:#fff;">${fmt(q.price)}</div>
+      <div style="font-size:16px; font-weight:600; color:${color}; margin-top:4px;">${changeText}</div>
+      <div style="font-size:13px; color:#999; margin-top:10px;">
+        Day range: ${fmt(q.low)} – ${fmt(q.high)} &nbsp;|&nbsp; Prev close: ${fmt(q.prevClose)}
+      </div>
+      ${rangeBlock}
+      <div style="font-size:11px; color:#666; margin-top:10px;">As of ${asOf}</div>
+    </div>`;
+}
+
+
+
+
+
+
+
+
+
+
 
 
 // ============ FETCH & DISPLAY COMPANY PROFILE ============
