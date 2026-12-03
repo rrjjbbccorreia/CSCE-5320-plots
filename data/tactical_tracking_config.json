@@ -1,0 +1,5 @@
+{
+  "description": "Settings for track_tactical_performance.py. Leave trackingStartDate as null to start tracking at the most recent portfolio change in tactical_history.json on the first run; the script then writes that date here so it stays locked in. To start from a specific change instead, enter its date as YYYY-MM-DD.",
+  "trackingStartDate": null,
+  "benchmark": "SPY"
+}

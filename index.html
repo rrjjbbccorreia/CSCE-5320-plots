@@ -381,6 +381,171 @@
         </p>
       </div>
 
+
+      <!-- Tactical Portfolio Performance Tracker -->
+      <!-- Paste this block directly above the "Tactical Picks" block in index.html -->
+      <!-- Data file read by this section: data/tactical_performance.json -->
+      <style>
+        .tpt-section { width:95%; max-width:1100px; margin:32px auto 0; box-sizing:border-box; }
+        .tpt-title { color:#00c896; font-size:22px; font-weight:600; margin:0 0 8px; text-align:center; }
+        .tpt-desc { color:#aaa; font-size:14px; line-height:1.7; margin:0 auto 18px; text-align:center; max-width:900px; }
+        .tpt-cards { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:18px; }
+        .tpt-card { flex:1; min-width:280px; background:#1e1e24; border:1px solid #2a2a35; border-top:3px solid #00c896; border-radius:12px; padding:18px 20px; box-sizing:border-box; }
+        .tpt-card h3 { margin:0 0 4px; font-size:15px; color:#f5f5f5; text-transform:uppercase; letter-spacing:.5px; }
+        .tpt-dates { font-size:12.5px; color:#9aa; margin:0 0 14px; line-height:1.5; }
+        .tpt-row { display:flex; justify-content:space-between; align-items:baseline; padding:6px 0; border-bottom:1px solid #2a2a35; font-size:14px; color:#ccc; }
+        .tpt-row:last-child { border-bottom:none; }
+        .tpt-big { font-size:22px; font-weight:700; }
+        .tpt-pos { color:#00c896; }
+        .tpt-neg { color:#ff4d4d; }
+        .tpt-flat { color:#ddd; }
+        .tpt-table-wrap { overflow-x:auto; border:1px solid #2a2a35; border-radius:10px; background:#1e1e24; }
+        .tpt-table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:760px; }
+        .tpt-table th { background:#00c896; color:#10231d; padding:10px 12px; text-align:left; font-size:12.5px; white-space:nowrap; }
+        .tpt-table td { padding:10px 12px; color:#ddd; border-bottom:1px solid #2a2a35; white-space:nowrap; }
+        .tpt-table tbody tr:last-child td { border-bottom:none; }
+        .tpt-badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:600; }
+        .tpt-badge.open { background:rgba(0,200,150,.15); color:#00c896; border:1px solid rgba(0,200,150,.35); }
+        .tpt-badge.closed { background:rgba(170,170,170,.12); color:#aaa; border:1px solid rgba(170,170,170,.3); }
+        .tpt-details { margin-top:12px; background:#1e1e24; border:1px solid #2a2a35; border-radius:10px; padding:10px 14px; }
+        .tpt-details summary { cursor:pointer; color:#00c896; font-size:13.5px; font-weight:600; }
+        .tpt-details table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+        .tpt-details th { text-align:left; color:#aaa; padding:6px 8px; border-bottom:1px solid #2a2a35; font-weight:600; }
+        .tpt-details td { padding:6px 8px; color:#ddd; border-bottom:1px solid #26262e; }
+        .tpt-note { color:#9aa; font-size:12.5px; line-height:1.6; margin:12px 0 0; }
+        .tpt-warn { color:#f0a500; font-size:12.5px; margin:8px 0 0; }
+        .tpt-msg { text-align:center; color:#aaa; font-style:italic; padding:20px; background:#1e1e24; border:1px solid #2a2a35; border-radius:10px; }
+      </style>
+
+      <div class="tpt-section" id="tpt-section">
+        <h2 class="tpt-title">Tactical Portfolio Performance Tracker</h2>
+        <p class="tpt-desc">
+          How the Tactical Rotation Portfolio has performed since each change, measured with daily closing prices and
+          compared with SPY over exactly the same dates. Cumulative results link every period together, so a change
+          does not reset the record.
+        </p>
+        <div id="tpt-body"><div class="tpt-msg">Loading performance data...</div></div>
+
+        <div class="performance-disclaimer" style="margin-top:16px;">
+          <p class="disclaimer-text">
+            Performance is calculated from closing prices only (price return, excluding dividends, fees, taxes and trading costs),
+            assuming each portfolio is bought at the close on the change date (or the prior trading day if the change was
+            recorded on a non-trading day) at its published weights and held until the next change. Results are updated after the
+            market closes on trading days, so a change may first appear the evening it is recorded. Tracking began with the portfolio
+            shown as the first period below; earlier history is not included. Past performance does not guarantee future results.
+            This is not investment advice.
+          </p>
+        </div>
+      </div>
+
+      <script>
+      (function () {
+        var body = document.getElementById('tpt-body');
+
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+        // Parse YYYY-MM-DD manually so the date never shifts with the viewer's time zone
+        function fmtDate(s) {
+          if (!s) return '';
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+          if (!m) return esc(s);
+          var mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1];
+          return mon + ' ' + (+m[3]) + ', ' + m[1];
+        }
+        function cls(v) { return v > 0 ? 'tpt-pos' : (v < 0 ? 'tpt-neg' : 'tpt-flat'); }
+        function pct(v) {
+          if (typeof v !== 'number') return '--';
+          return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+        }
+        function pts(v) {
+          if (typeof v !== 'number') return '--';
+          return (v > 0 ? '+' : '') + v.toFixed(2) + ' pts';
+        }
+        function card(title, dates, port, bench, diff, bname) {
+          return '<div class="tpt-card"><h3>' + esc(title) + '</h3>' +
+            '<p class="tpt-dates">' + dates + '</p>' +
+            '<div class="tpt-row"><span>Tactical Portfolio</span><span class="tpt-big ' + cls(port) + '">' + pct(port) + '</span></div>' +
+            '<div class="tpt-row"><span>' + esc(bname) + '</span><span class="tpt-big ' + cls(bench) + '">' + pct(bench) + '</span></div>' +
+            '<div class="tpt-row"><span>Difference vs ' + esc(bname) + '</span><span class="' + cls(diff) + '" style="font-weight:700;">' + pts(diff) + '</span></div></div>';
+        }
+        function render(d) {
+          var bname = d.benchmark || 'SPY';
+          var periods = d.periods || [];
+          if (!periods.length) {
+            body.innerHTML = '<div class="tpt-msg">' + esc(d.message || 'Performance tracking will appear after the next market close.') + '</div>';
+            return;
+          }
+          var newest = periods[periods.length - 1];
+          var cum = d.cumulative;
+          var html = '<div class="tpt-cards">';
+          html += card('Current Portfolio',
+            'Measured from the close of <strong>' + fmtDate(newest.startDate) + '</strong> to the close of <strong>' + fmtDate(newest.endDate) + '</strong>' +
+            '<br>(change recorded ' + fmtDate(newest.changeDate) + ')',
+            newest.portfolioReturnPct, newest.benchmarkReturnPct, newest.differencePct, bname);
+          if (cum) {
+            html += card('Cumulative Since Tracking Began',
+              'Measured from the close of <strong>' + fmtDate(cum.startDate) + '</strong> to the close of <strong>' + fmtDate(cum.endDate) + '</strong>' +
+              '<br>(' + periods.length + ' portfolio period' + (periods.length === 1 ? '' : 's') + ' chained together)',
+              cum.portfolioReturnPct, cum.benchmarkReturnPct, cum.differencePct, bname);
+          }
+          html += '</div>';
+
+          // Table, newest first
+          var rows = periods.slice().reverse();
+          html += '<div class="tpt-table-wrap"><table class="tpt-table"><thead><tr>' +
+            '<th>Period (close to close)</th><th>Status</th><th>Portfolio</th><th>' + esc(bname) + '</th><th>vs ' + esc(bname) + '</th>' +
+            '<th>Cumulative Portfolio</th><th>Cumulative ' + esc(bname) + '</th></tr></thead><tbody>';
+          rows.forEach(function (p) {
+            html += '<tr><td>' + fmtDate(p.startDate) + ' &rarr; ' + fmtDate(p.endDate) + '</td>' +
+              '<td><span class="tpt-badge ' + (p.status === 'open' ? 'open' : 'closed') + '">' + (p.status === 'open' ? 'Current' : 'Closed') + '</span></td>' +
+              '<td class="' + cls(p.portfolioReturnPct) + '">' + pct(p.portfolioReturnPct) + '</td>' +
+              '<td class="' + cls(p.benchmarkReturnPct) + '">' + pct(p.benchmarkReturnPct) + '</td>' +
+              '<td class="' + cls(p.differencePct) + '">' + pts(p.differencePct) + '</td>' +
+              '<td class="' + cls(p.cumulativePortfolioPct) + '">' + pct(p.cumulativePortfolioPct) + '</td>' +
+              '<td class="' + cls(p.cumulativeBenchmarkPct) + '">' + pct(p.cumulativeBenchmarkPct) + '</td></tr>';
+          });
+          html += '</tbody></table></div>';
+
+          if (periods.length === 1) {
+            html += '<p class="tpt-note">Only one portfolio period has been recorded so far. The cumulative figures will build up as future changes are made.</p>';
+          }
+
+          // Holdings per period
+          rows.forEach(function (p) {
+            html += '<details class="tpt-details"><summary>Holdings: ' + fmtDate(p.startDate) + ' &rarr; ' + fmtDate(p.endDate) +
+              (p.status === 'open' ? ' (current)' : '') + '</summary><div style="overflow-x:auto;"><table><thead><tr>' +
+              '<th>Ticker</th><th>Weight</th><th>Start close</th><th>End close</th><th>Return</th></tr></thead><tbody>';
+            (p.holdings || []).forEach(function (h) {
+              html += '<tr><td><strong>' + esc(h.ticker) + '</strong></td><td>' + h.weightPct.toFixed(2) + '%</td>' +
+                '<td>$' + h.startPrice.toFixed(2) + '</td><td>$' + h.endPrice.toFixed(2) + '</td>' +
+                '<td class="' + cls(h.returnPct) + '">' + pct(h.returnPct) + '</td></tr>';
+            });
+            html += '</tbody></table></div></details>';
+          });
+
+          (d.warnings || []).forEach(function (w) { html += '<p class="tpt-warn">&#9888; ' + esc(w) + '</p>'; });
+
+          html += '<p class="tpt-note">Latest closing prices: <strong>' + fmtDate(d.latestCloseDate) + '</strong>' +
+            (d.updated ? ' &middot; Updated ' + esc(d.updated) : '') + '</p>';
+          body.innerHTML = html;
+        }
+
+        fetch('data/tactical_performance.json?v=' + Date.now())
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(render)
+          .catch(function () {
+            body.innerHTML = '<div class="tpt-msg">Performance data is not available yet. It is calculated after each market close.</div>';
+          });
+      })();
+      </script>
+
+
+
+
+
       <!-- Tactical Picks -->
       <div class="picks-section tactical-picks-section" style="width:95%;max-width:1100px;background:transparent;box-shadow:none;margin-top:32px;">
         <h2 class="picks-title" style="color:#00c896;">
