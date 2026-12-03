@@ -8,10 +8,10 @@ Writes  data/tactical_performance.json      (read by the website)
 How returns are measured
 ------------------------
 * Each entry in tactical_history.json is one "period".
-* A period starts at the closing price on the change date (or the last trading
-  day before it, if the change was recorded on a weekend or holiday) and ends
-  at the starting close of the next period. The newest period runs to the
-  latest available close.
+* A period starts at the last closing price BEFORE the change date (the change
+  is decided before that day's open, so this is the price it could be acted on
+  at) and ends at the starting close of the next period. The newest period
+  runs to the latest available close.
 * Portfolio return = buy-and-hold at the weights recorded in the history entry.
   No rebalancing inside a period.
 * Cumulative return = every period's return chain-linked together.
@@ -164,8 +164,9 @@ def build_frame(closes, benchmark):
 
 
 # ==================== CALCULATION ====================
-def last_on_or_before(cal, date_str):
-    pos = cal.searchsorted(pd.Timestamp(date_str), side="right") - 1
+def last_before(cal, date_str):
+    """Last trading day strictly before date_str (the prior close)."""
+    pos = cal.searchsorted(pd.Timestamp(date_str), side="left") - 1
     return cal[pos] if pos >= 0 else None
 
 
@@ -180,9 +181,9 @@ def compute_performance(segments, frame, benchmark):
     # Baseline close for each segment
     based = []
     for seg in segments:
-        b = last_on_or_before(cal, seg["start"])
+        b = last_before(cal, seg["start"])
         if b is None:
-            warnings.append(f"No price data on or before {seg['start']} - that period was skipped.")
+            warnings.append(f"No price data before {seg['start']} - that period was skipped.")
             continue
         based.append((seg, b))
 
