@@ -1,0 +1,6 @@
+{
+  "description": "Settings for track_q2_performance.py. trackingStartDate: leave null to start at the most recent portfolio in q2_history.json on the first run (the script then writes the date here so it stays locked in), or enter a YYYY-MM-DD date. startDateSource: 'recorded' starts each period from the date the change was recorded in the history file; 'entryDate' starts it from the entryDate field instead. Each period starts at the last close BEFORE its start date.",
+  "trackingStartDate": null,
+  "startDateSource": "recorded",
+  "benchmark": "SPY"
+}

@@ -39,7 +39,7 @@ CURRENT_WEIGHTS = {
 }
 
 # Entry date for this quarter's picks
-ENTRY_DATE = "2026-09-15"
+ENTRY_DATE = "2026-11-20"
 
 # ==============================================================
 
