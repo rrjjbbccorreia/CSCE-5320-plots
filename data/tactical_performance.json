@@ -1,103 +1,103 @@
 {
-  "updated": "2026-12-05 03:44 UTC",
+  "updated": "2026-12-08 07:48 UTC",
   "benchmark": "SPY",
   "trackingStart": "2026-11-25",
-  "latestCloseDate": "2026-12-04",
+  "latestCloseDate": "2026-12-07",
   "cumulative": {
     "startDate": "2026-11-24",
-    "endDate": "2026-12-04",
-    "portfolioReturnPct": 3.53,
-    "benchmarkReturnPct": 1.29,
-    "differencePct": 2.24
+    "endDate": "2026-12-07",
+    "portfolioReturnPct": 1.76,
+    "benchmarkReturnPct": 0.33,
+    "differencePct": 1.43
   },
   "periods": [
     {
       "changeDate": "2026-11-24",
       "startDate": "2026-11-24",
-      "endDate": "2026-12-04",
+      "endDate": "2026-12-07",
       "status": "open",
-      "portfolioReturnPct": 3.53,
-      "benchmarkReturnPct": 1.29,
-      "differencePct": 2.24,
-      "cumulativePortfolioPct": 3.53,
-      "cumulativeBenchmarkPct": 1.29,
+      "portfolioReturnPct": 1.76,
+      "benchmarkReturnPct": 0.33,
+      "differencePct": 1.43,
+      "cumulativePortfolioPct": 1.76,
+      "cumulativeBenchmarkPct": 0.33,
       "holdings": [
         {
           "ticker": "VEEV",
           "weightPct": 5.28,
           "startPrice": 273.62,
-          "endPrice": 274.73,
-          "returnPct": 0.41
+          "endPrice": 280.92,
+          "returnPct": 2.67
         },
         {
           "ticker": "MPC",
           "weightPct": 8.65,
           "startPrice": 355.16,
-          "endPrice": 376.21,
-          "returnPct": 5.93
+          "endPrice": 370.3,
+          "returnPct": 4.26
         },
         {
           "ticker": "EQT",
           "weightPct": 12.24,
           "startPrice": 49.37,
-          "endPrice": 50.19,
-          "returnPct": 1.66
+          "endPrice": 50.23,
+          "returnPct": 1.74
         },
         {
           "ticker": "NCLH",
           "weightPct": 12.27,
           "startPrice": 17.1,
-          "endPrice": 18.64,
-          "returnPct": 9.01
+          "endPrice": 18.24,
+          "returnPct": 6.67
         },
         {
           "ticker": "MRVL",
           "weightPct": 3.48,
           "startPrice": 131.57,
-          "endPrice": 151.91,
-          "returnPct": 15.46
+          "endPrice": 146.71,
+          "returnPct": 11.51
         },
         {
           "ticker": "DECK",
           "weightPct": 11.76,
           "startPrice": 84.29,
-          "endPrice": 80.31,
-          "returnPct": -4.72
+          "endPrice": 75.99,
+          "returnPct": -9.85
         },
         {
           "ticker": "DE",
           "weightPct": 13.54,
           "startPrice": 613.76,
-          "endPrice": 670.16,
-          "returnPct": 9.19
+          "endPrice": 661.22,
+          "returnPct": 7.73
         },
         {
           "ticker": "XEL",
           "weightPct": 11.07,
           "startPrice": 80.82,
-          "endPrice": 81.76,
-          "returnPct": 1.16
+          "endPrice": 80.91,
+          "returnPct": 0.11
         },
         {
           "ticker": "HAS",
           "weightPct": 7.96,
           "startPrice": 112.24,
-          "endPrice": 112.62,
-          "returnPct": 0.34
+          "endPrice": 114.04,
+          "returnPct": 1.6
         },
         {
           "ticker": "XME",
           "weightPct": 8.25,
           "startPrice": 83.36,
-          "endPrice": 91.19,
-          "returnPct": 9.39
+          "endPrice": 88.55,
+          "returnPct": 6.23
         },
         {
           "ticker": "ETHE",
           "weightPct": 5.51,
           "startPrice": 13.4,
-          "endPrice": 12.26,
-          "returnPct": -8.51
+          "endPrice": 11.63,
+          "returnPct": -13.21
         }
       ],
       "excluded": []
