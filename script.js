@@ -1910,9 +1910,8 @@ const Q2_PICKS = [
 ];
 
 const TACTICAL_PICKS = [
-  "VEEV", "MPC", "EQT", "NCLH",
-  "MRVL", "DECK", "DE", "XEL",
-  "HAS", "XME", "ETHE"
+  "INTC", "FIX", "STLD", "ALLE",
+  "PCAR", "WAB", "ABT"
 ];
 
 async function loadQ2Picks() {

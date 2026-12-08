@@ -16,23 +16,18 @@ from datetime import datetime, timezone
 # Edit these when the tactical portfolio changes
 
 CURRENT_PICKS = [
-        "VEEV", "MPC", "EQT", "NCLH",
-        "MRVL", "DECK", "DE", "XEL",
-        "HAS", "XME", "ETHE"
+        "INTC", "FIX", "STLD", "ALLE",
+        "PCAR", "WAB", "ABT"
 ]
 
 CURRENT_WEIGHTS = {
-        "VEEV" : 5.28,
-        "MPC" : 8.65,
-        "EQT" : 12.24,
-        "NCLH" : 12.27,
-        "MRVL" : 3.48,
-        "DECK" : 11.76,
-        "DE" : 13.54,
-        "XEL" : 11.07,
-        "HAS" : 7.96,
-        "XME" : 8.25,
-        "ETHE" : 5.51,
+        "INTC" : 14.41,
+        "FIX" : 13.46,
+        "STLD" : 14.44,
+        "ALLE" : 14.58,
+        "PCAR" : 14.32,
+        "WAB" : 14.21,
+        "ABT" : 14.58,
 }
 
 # ====================================================================
