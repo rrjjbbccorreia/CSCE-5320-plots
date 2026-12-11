@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-10 10:37 UTC",
+  "updated": "2026-12-11 11:41 UTC",
   "benchmark": "SPY",
   "trackingStart": "2026-11-25",
-  "latestCloseDate": "2026-12-09",
+  "latestCloseDate": "2026-12-10",
   "cumulative": {
     "startDate": "2026-11-24",
-    "endDate": "2026-12-09",
-    "portfolioReturnPct": 2.11,
-    "benchmarkReturnPct": 0.83,
-    "differencePct": 1.28
+    "endDate": "2026-12-10",
+    "portfolioReturnPct": -2.6,
+    "benchmarkReturnPct": -2.13,
+    "differencePct": -0.48
   },
   "periods": [
     {
@@ -105,62 +105,62 @@
     {
       "changeDate": "2026-12-08",
       "startDate": "2026-12-07",
-      "endDate": "2026-12-09",
+      "endDate": "2026-12-10",
       "status": "open",
-      "portfolioReturnPct": 0.34,
-      "benchmarkReturnPct": 0.5,
-      "differencePct": -0.16,
-      "cumulativePortfolioPct": 2.11,
-      "cumulativeBenchmarkPct": 0.83,
+      "portfolioReturnPct": -4.29,
+      "benchmarkReturnPct": -2.45,
+      "differencePct": -1.84,
+      "cumulativePortfolioPct": -2.6,
+      "cumulativeBenchmarkPct": -2.13,
       "holdings": [
         {
           "ticker": "INTC",
           "weightPct": 14.41,
           "startPrice": 55.64,
-          "endPrice": 57.55,
-          "returnPct": 3.43
+          "endPrice": 53.28,
+          "returnPct": -4.24
         },
         {
           "ticker": "FIX",
           "weightPct": 13.46,
           "startPrice": 1138.7,
-          "endPrice": 1159.88,
-          "returnPct": 1.86
+          "endPrice": 1078.59,
+          "returnPct": -5.28
         },
         {
           "ticker": "STLD",
           "weightPct": 14.44,
           "startPrice": 224.76,
-          "endPrice": 225.17,
-          "returnPct": 0.18
+          "endPrice": 212.94,
+          "returnPct": -5.26
         },
         {
           "ticker": "ALLE",
           "weightPct": 14.58,
           "startPrice": 190.48,
-          "endPrice": 188.63,
-          "returnPct": -0.97
+          "endPrice": 182.92,
+          "returnPct": -3.97
         },
         {
           "ticker": "PCAR",
           "weightPct": 14.32,
           "startPrice": 111.46,
-          "endPrice": 110.87,
-          "returnPct": -0.53
+          "endPrice": 106.75,
+          "returnPct": -4.23
         },
         {
           "ticker": "WAB",
           "weightPct": 14.21,
           "startPrice": 293.59,
-          "endPrice": 293.2,
-          "returnPct": -0.13
+          "endPrice": 281.82,
+          "returnPct": -4.01
         },
         {
           "ticker": "ABT",
           "weightPct": 14.58,
           "startPrice": 106.47,
-          "endPrice": 105.08,
-          "returnPct": -1.31
+          "endPrice": 103.18,
+          "returnPct": -3.09
         }
       ],
       "excluded": []
