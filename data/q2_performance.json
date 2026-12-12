@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-11 11:47 UTC",
+  "updated": "2026-12-12 11:58 UTC",
   "benchmark": "SPY",
   "trackingStart": "2026-11-25",
-  "latestCloseDate": "2026-12-10",
+  "latestCloseDate": "2026-12-11",
   "cumulative": {
     "startDate": "2026-11-24",
-    "endDate": "2026-12-10",
-    "portfolioReturnPct": 1.24,
-    "benchmarkReturnPct": -2.13,
-    "differencePct": 3.36
+    "endDate": "2026-12-11",
+    "portfolioReturnPct": 1.85,
+    "benchmarkReturnPct": -1.88,
+    "differencePct": 3.73
   },
   "periods": [
     {
@@ -119,34 +119,34 @@
     {
       "changeDate": "2026-12-04",
       "startDate": "2026-12-03",
-      "endDate": "2026-12-10",
+      "endDate": "2026-12-11",
       "status": "open",
-      "portfolioReturnPct": -3.78,
-      "benchmarkReturnPct": -4.83,
-      "differencePct": 1.05,
-      "cumulativePortfolioPct": 1.24,
-      "cumulativeBenchmarkPct": -2.13,
+      "portfolioReturnPct": -3.2,
+      "benchmarkReturnPct": -4.58,
+      "differencePct": 1.39,
+      "cumulativePortfolioPct": 1.85,
+      "cumulativeBenchmarkPct": -1.88,
       "holdings": [
         {
           "ticker": "ECHO",
           "weightPct": 6.36,
           "startPrice": 93.53,
-          "endPrice": 94.19,
-          "returnPct": 0.71
+          "endPrice": 94.14,
+          "returnPct": 0.65
         },
         {
           "ticker": "FLEX",
           "weightPct": 4.62,
           "startPrice": 80.14,
-          "endPrice": 66.63,
-          "returnPct": -16.86
+          "endPrice": 70.91,
+          "returnPct": -11.52
         },
         {
           "ticker": "INTC",
           "weightPct": 2.03,
           "startPrice": 63.06,
-          "endPrice": 53.28,
-          "returnPct": -15.51
+          "endPrice": 54.65,
+          "returnPct": -13.34
         },
         {
           "ticker": "EXR",
@@ -159,64 +159,64 @@
           "ticker": "REG",
           "weightPct": 9.65,
           "startPrice": 75.05,
-          "endPrice": 74.49,
-          "returnPct": -0.75
+          "endPrice": 74.0,
+          "returnPct": -1.4
         },
         {
           "ticker": "CSCO",
           "weightPct": 7.34,
           "startPrice": 109.06,
-          "endPrice": 116.08,
-          "returnPct": 6.44
+          "endPrice": 117.58,
+          "returnPct": 7.81
         },
         {
           "ticker": "APH",
           "weightPct": 10.67,
           "startPrice": 82.08,
-          "endPrice": 73.26,
-          "returnPct": -10.75
+          "endPrice": 74.54,
+          "returnPct": -9.19
         },
         {
           "ticker": "ES",
           "weightPct": 9.82,
           "startPrice": 71.87,
-          "endPrice": 70.36,
-          "returnPct": -2.1
+          "endPrice": 69.04,
+          "returnPct": -3.94
         },
         {
           "ticker": "CHRW",
           "weightPct": 8.54,
           "startPrice": 147.75,
-          "endPrice": 139.93,
-          "returnPct": -5.29
+          "endPrice": 142.94,
+          "returnPct": -3.26
         },
         {
           "ticker": "TFC",
           "weightPct": 8.43,
           "startPrice": 46.4,
-          "endPrice": 42.93,
-          "returnPct": -7.48
+          "endPrice": 42.15,
+          "returnPct": -9.16
         },
         {
           "ticker": "CSGP",
           "weightPct": 10.28,
           "startPrice": 32.56,
-          "endPrice": 32.17,
-          "returnPct": -1.2
+          "endPrice": 32.58,
+          "returnPct": 0.06
         },
         {
           "ticker": "ON",
           "weightPct": 2.92,
           "startPrice": 71.55,
-          "endPrice": 61.67,
-          "returnPct": -13.81
+          "endPrice": 63.77,
+          "returnPct": -10.87
         },
         {
           "ticker": "WELL",
           "weightPct": 10.18,
           "startPrice": 250.74,
-          "endPrice": 250.76,
-          "returnPct": 0.01
+          "endPrice": 251.32,
+          "returnPct": 0.23
         }
       ],
       "excluded": []
