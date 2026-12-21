@@ -20,8 +20,9 @@ Q2_PICKS = [
 ]
 
 TACTICAL_PICKS = [
-    "INTC", "FIX", "STLD", "ALLE",
-    "PCAR", "WAB", "ABT"
+    "VRT", "MRNA", "TWLO", "NRG",
+    "WYNN", "XOM", "XEL", "TFC",
+    "PPLT", "XME", "EWZ"
 ]
 
 # =============================================================
