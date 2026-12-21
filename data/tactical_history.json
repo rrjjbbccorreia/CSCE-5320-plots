@@ -671,6 +671,37 @@
         "ABT": 14.58
       },
       "note": "picks list changed"
+    },
+    {
+      "date": "2026-12-21",
+      "addedAt": "2026-12-21T20:39:36Z",
+      "picks": [
+        "VRT",
+        "MRNA",
+        "TWLO",
+        "NRG",
+        "WYNN",
+        "XOM",
+        "XEL",
+        "TFC",
+        "PPLT",
+        "XME",
+        "EWZ"
+      ],
+      "weights": {
+        "VRT": 12.3,
+        "MRNA": 1.26,
+        "TWLO": 5.13,
+        "NRG": 12.07,
+        "WYNN": 12.87,
+        "XOM": 10.18,
+        "XEL": 12.25,
+        "TFC": 11.41,
+        "PPLT": 8.08,
+        "XME": 7.48,
+        "EWZ": 6.95
+      },
+      "note": "picks list changed"
     }
   ]
 }
