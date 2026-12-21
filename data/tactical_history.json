@@ -648,6 +648,29 @@
         "ETHE": 5.51
       },
       "note": "picks list changed"
+    },
+    {
+      "date": "2026-12-08",
+      "addedAt": "2026-12-08T18:31:00Z",
+      "picks": [
+        "INTC",
+        "FIX",
+        "STLD",
+        "ALLE",
+        "PCAR",
+        "WAB",
+        "ABT"
+      ],
+      "weights": {
+        "INTC": 14.41,
+        "FIX": 13.46,
+        "STLD": 14.44,
+        "ALLE": 14.58,
+        "PCAR": 14.32,
+        "WAB": 14.21,
+        "ABT": 14.58
+      },
+      "note": "picks list changed"
     }
   ]
 }
