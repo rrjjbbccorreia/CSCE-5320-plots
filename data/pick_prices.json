@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 01:39 UTC",
+  "updated": "2026-12-30 01:52 UTC",
   "marketOpen": false,
   "q2Picks": [
     "ECHO",
@@ -37,26 +37,26 @@
       "changePct": -1.398,
       "isPositive": false
     },
-    "APH": {
-      "price": 78.38,
-      "prev": 78.47,
-      "change": -0.09,
-      "changePct": -0.1147,
-      "isPositive": false
-    },
-    "MRNA": {
-      "price": 251.0,
-      "prev": 250.86,
-      "change": 0.14,
-      "changePct": 0.0558,
+    "XOM": {
+      "price": 162.84,
+      "prev": 160.16,
+      "change": 2.68,
+      "changePct": 1.6733,
       "isPositive": true
     },
-    "VRT": {
-      "price": 183.45,
-      "prev": 185.55,
-      "change": -2.1,
-      "changePct": -1.1318,
-      "isPositive": false
+    "XME": {
+      "price": 90.1,
+      "prev": 89.79,
+      "change": 0.31,
+      "changePct": 0.3453,
+      "isPositive": true
+    },
+    "WYNN": {
+      "price": 81.53,
+      "prev": 80.87,
+      "change": 0.66,
+      "changePct": 0.8161,
+      "isPositive": true
     },
     "NRG": {
       "price": 107.61,
@@ -65,19 +65,33 @@
       "changePct": -1.6811,
       "isPositive": false
     },
-    "EWZ": {
-      "price": 30.25,
-      "prev": 30.32,
-      "change": -0.07,
-      "changePct": -0.2309,
-      "isPositive": false
-    },
     "CSCO": {
       "price": 134.95,
       "prev": 133.23,
       "change": 1.72,
       "changePct": 1.291,
       "isPositive": true
+    },
+    "TWLO": {
+      "price": 175.47,
+      "prev": 176.22,
+      "change": -0.75,
+      "changePct": -0.4256,
+      "isPositive": false
+    },
+    "VRT": {
+      "price": 183.45,
+      "prev": 185.55,
+      "change": -2.1,
+      "changePct": -1.1318,
+      "isPositive": false
+    },
+    "ON": {
+      "price": 67.55,
+      "prev": 68.99,
+      "change": -1.44,
+      "changePct": -2.0873,
+      "isPositive": false
     },
     "XEL": {
       "price": 79.73,
@@ -93,11 +107,11 @@
       "changePct": -0.0427,
       "isPositive": false
     },
-    "FLEX": {
-      "price": 87.39,
-      "prev": 85.31,
-      "change": 2.08,
-      "changePct": 2.4382,
+    "MRNA": {
+      "price": 251.0,
+      "prev": 250.86,
+      "change": 0.14,
+      "changePct": 0.0558,
       "isPositive": true
     },
     "PPLT": {
@@ -107,40 +121,12 @@
       "changePct": -0.1599,
       "isPositive": false
     },
-    "INTC": {
-      "price": 57.5,
-      "prev": 57.07,
-      "change": 0.43,
-      "changePct": 0.7535,
-      "isPositive": true
-    },
-    "CSGP": {
-      "price": 31.89,
-      "prev": 32.16,
-      "change": -0.27,
-      "changePct": -0.8396,
+    "ECHO": {
+      "price": 101.77,
+      "prev": 102.89,
+      "change": -1.12,
+      "changePct": -1.0885,
       "isPositive": false
-    },
-    "XME": {
-      "price": 90.1,
-      "prev": 89.79,
-      "change": 0.31,
-      "changePct": 0.3453,
-      "isPositive": true
-    },
-    "XOM": {
-      "price": 162.84,
-      "prev": 160.16,
-      "change": 2.68,
-      "changePct": 1.6733,
-      "isPositive": true
-    },
-    "WYNN": {
-      "price": 81.53,
-      "prev": 80.87,
-      "change": 0.66,
-      "changePct": 0.8161,
-      "isPositive": true
     },
     "EXR": {
       "price": 158.98,
@@ -149,19 +135,12 @@
       "changePct": -0.0943,
       "isPositive": false
     },
-    "TFC": {
-      "price": 42.79,
-      "prev": 42.85,
-      "change": -0.06,
-      "changePct": -0.14,
-      "isPositive": false
-    },
-    "ECHO": {
-      "price": 101.77,
-      "prev": 102.89,
-      "change": -1.12,
-      "changePct": -1.0885,
-      "isPositive": false
+    "REG": {
+      "price": 73.84,
+      "prev": 73.57,
+      "change": 0.27,
+      "changePct": 0.367,
+      "isPositive": true
     },
     "CHRW": {
       "price": 146.46,
@@ -170,26 +149,47 @@
       "changePct": -0.5905,
       "isPositive": false
     },
-    "ON": {
-      "price": 67.55,
-      "prev": 68.99,
-      "change": -1.44,
-      "changePct": -2.0873,
-      "isPositive": false
-    },
-    "TWLO": {
-      "price": 175.47,
-      "prev": 176.22,
-      "change": -0.75,
-      "changePct": -0.4256,
-      "isPositive": false
-    },
-    "REG": {
-      "price": 73.84,
-      "prev": 73.57,
-      "change": 0.27,
-      "changePct": 0.367,
+    "INTC": {
+      "price": 57.5,
+      "prev": 57.07,
+      "change": 0.43,
+      "changePct": 0.7535,
       "isPositive": true
+    },
+    "TFC": {
+      "price": 42.79,
+      "prev": 42.85,
+      "change": -0.06,
+      "changePct": -0.14,
+      "isPositive": false
+    },
+    "APH": {
+      "price": 78.38,
+      "prev": 78.47,
+      "change": -0.09,
+      "changePct": -0.1147,
+      "isPositive": false
+    },
+    "FLEX": {
+      "price": 87.39,
+      "prev": 85.31,
+      "change": 2.08,
+      "changePct": 2.4382,
+      "isPositive": true
+    },
+    "EWZ": {
+      "price": 30.25,
+      "prev": 30.32,
+      "change": -0.07,
+      "changePct": -0.2309,
+      "isPositive": false
+    },
+    "CSGP": {
+      "price": 31.89,
+      "prev": 32.16,
+      "change": -0.27,
+      "changePct": -0.8396,
+      "isPositive": false
     }
   }
 }
