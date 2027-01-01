@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-31 02:54 UTC",
+  "updated": "2027-01-01 03:00 UTC",
   "benchmark": "SPY",
   "trackingStart": "2026-11-25",
-  "latestCloseDate": "2026-12-30",
+  "latestCloseDate": "2026-12-31",
   "cumulative": {
     "startDate": "2026-11-24",
-    "endDate": "2026-12-30",
-    "portfolioReturnPct": 0.7,
-    "benchmarkReturnPct": 1.51,
-    "differencePct": -0.8
+    "endDate": "2026-12-31",
+    "portfolioReturnPct": 0.4,
+    "benchmarkReturnPct": 0.64,
+    "differencePct": -0.25
   },
   "periods": [
     {
@@ -168,90 +168,90 @@
     {
       "changeDate": "2026-12-21",
       "startDate": "2026-12-18",
-      "endDate": "2026-12-30",
+      "endDate": "2026-12-31",
       "status": "open",
-      "portfolioReturnPct": 0.36,
-      "benchmarkReturnPct": 0.31,
-      "differencePct": 0.06,
-      "cumulativePortfolioPct": 0.7,
-      "cumulativeBenchmarkPct": 1.51,
+      "portfolioReturnPct": 0.06,
+      "benchmarkReturnPct": -0.55,
+      "differencePct": 0.6,
+      "cumulativePortfolioPct": 0.4,
+      "cumulativeBenchmarkPct": 0.64,
       "holdings": [
         {
           "ticker": "VRT",
           "weightPct": 12.3,
           "startPrice": 191.81,
-          "endPrice": 180.58,
-          "returnPct": -5.85
+          "endPrice": 176.13,
+          "returnPct": -8.17
         },
         {
           "ticker": "MRNA",
           "weightPct": 1.26,
           "startPrice": 240.76,
-          "endPrice": 259.88,
-          "returnPct": 7.94
+          "endPrice": 255.01,
+          "returnPct": 5.92
         },
         {
           "ticker": "TWLO",
           "weightPct": 5.13,
           "startPrice": 168.91,
-          "endPrice": 177.04,
-          "returnPct": 4.81
+          "endPrice": 174.38,
+          "returnPct": 3.24
         },
         {
           "ticker": "NRG",
           "weightPct": 12.07,
           "startPrice": 107.15,
-          "endPrice": 106.74,
-          "returnPct": -0.38
+          "endPrice": 104.87,
+          "returnPct": -2.13
         },
         {
           "ticker": "WYNN",
           "weightPct": 12.87,
           "startPrice": 81.77,
-          "endPrice": 79.77,
-          "returnPct": -2.45
+          "endPrice": 78.59,
+          "returnPct": -3.89
         },
         {
           "ticker": "XOM",
           "weightPct": 10.18,
           "startPrice": 154.31,
-          "endPrice": 161.81,
-          "returnPct": 4.86
+          "endPrice": 163.73,
+          "returnPct": 6.1
         },
         {
           "ticker": "XEL",
           "weightPct": 12.25,
           "startPrice": 77.96,
-          "endPrice": 78.84,
-          "returnPct": 1.13
+          "endPrice": 78.56,
+          "returnPct": 0.77
         },
         {
           "ticker": "TFC",
           "weightPct": 11.41,
           "startPrice": 42.1,
-          "endPrice": 42.04,
-          "returnPct": -0.14
+          "endPrice": 41.76,
+          "returnPct": -0.81
         },
         {
           "ticker": "PPLT",
           "weightPct": 8.08,
           "startPrice": 11.94,
-          "endPrice": 12.42,
-          "returnPct": 4.02
+          "endPrice": 13.05,
+          "returnPct": 9.3
         },
         {
           "ticker": "XME",
           "weightPct": 7.48,
           "startPrice": 86.46,
-          "endPrice": 87.45,
-          "returnPct": 1.15
+          "endPrice": 88.19,
+          "returnPct": 2.0
         },
         {
           "ticker": "EWZ",
           "weightPct": 6.95,
           "startPrice": 29.68,
-          "endPrice": 29.98,
-          "returnPct": 1.01
+          "endPrice": 29.91,
+          "returnPct": 0.77
         }
       ],
       "excluded": []
